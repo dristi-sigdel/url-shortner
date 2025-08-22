@@ -1,0 +1,1 @@
+from api.utils.generate_short_links import generate_short_key

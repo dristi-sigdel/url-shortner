@@ -1,0 +1,13 @@
+# For Server 
+fastapi
+uvicorn
+python-multipart
+# For Database
+sqlalchemy
+aiosqlite
+# ENV
+python-dotenv
+# For authentication
+bcrypt
+passlib
+python-jose

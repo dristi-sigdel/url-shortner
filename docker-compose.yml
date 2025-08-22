@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./Backend
+    container_name: urlshort-backend
+    env_file:
+      - ./Backend/.env
+    environment:
+      # Security
+      - SECRET_KEY=bEotzHkYd9hWYyKk2O8xFt1C1AeVxNk8KCVx0DsdVYk
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_DAYS=30
+      # SQLite path inside container (persisted via volume)
+      - DB_NAME=/data/shortener.db
+      # Used to compose short URLs in responses
+      - BACKEND_URL=http://localhost:8000
+      # Default users
+      # - default_username=admin
+      # - default_password=admin@123
+    volumes:
+      - backend_data:/data
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./Frontend/urlsh
+      args:
+        # Build-time injection for Vite
+        VITE_API_BASE_URL: http://localhost:8000
+        VITE_REDIRECT_BASE_URL: http://localhost:8000
+    container_name: urlshort-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:
